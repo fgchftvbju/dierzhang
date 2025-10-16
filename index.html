@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据可视化第2章交互式示例</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; text-align: center; }
+        h2 { color: #444; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .chart-container { width: 80%; margin: 20px auto; }
+        .nav { text-align: center; margin: 20px 0; }
+        .nav a { margin: 0 10px; text-decoration: none; color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h1>数据可视化第2章交互式示例</h1>
+    
+    <div class="nav">
+        <a href="#section2.1">2.1 折线图</a>
+        <a href="#section2.2">2.2 柱形图</a>
+        <a href="#section2.3">2.3 条形图</a>
+        <a href="#section2.4">2.4 堆积面积图</a>
+        <a href="#section2.5">2.5 直方图</a>
+        <a href="#section2.6">2.6 饼图</a>
+        <a href="#section2.7">2.7 散点图</a>
+        <a href="#section2.8">2.8 箱形图</a>
+        <a href="#section2.9">2.9 雷达图</a>
+        <a href="#section2.10">2.10 误差棒图</a>
+    </div>
+
+    <!-- 2.1 折线图 -->
+    <div id="section2.1">
+        <h2>2.1 折线图</h2>
+        
+        <h3>2.1.1 使用plot()绘制折线图</h3>
+        <div id="lineChart1" class="chart-container"></div>
+        
+        <h3>2.1.2 实例1：未来15天最高气温和最低气温</h3>
+        <div id="lineChart2" class="chart-container"></div>
+    </div>
+
+    <!-- 2.2 柱形图 -->
+    <div id="section2.2">
+        <h2>2.2 柱形图或堆积柱形图</h2>
+        
+        <h3>2.2.1 使用bar()绘制柱形图</h3>
+        <div id="barChart1" class="chart-container"></div>
+        <div id="barChart2" class="chart-container"></div>
+        <div id="barChart3" class="chart-container"></div>
+        
+        <h3>2.2.2 实例2：2013-2019财年阿里巴巴淘宝和天猫平台的GMV</h3>
+        <div id="barChart4" class="chart-container"></div>
+    </div>
+
+    <!-- 2.3 条形图 -->
+    <div id="section2.3">
+        <h2>2.3 条形图或堆积条形图</h2>
+        
+        <h3>2.3.1 使用barh()绘制条形图</h3>
+        <div id="horizontalBar1" class="chart-container"></div>
+        <div id="horizontalBar2" class="chart-container"></div>
+        <div id="horizontalBar3" class="chart-container"></div>
+        
+        <h3>2.3.2 实例3：各商品种类的网购替代率</h3>
+        <div id="horizontalBar4" class="chart-container"></div>
+    </div>
+
+    <!-- 2.4 堆积面积图 -->
+    <div id="section2.4">
+        <h2>2.4 堆积面积图</h2>
+        
+        <h3>2.4.1 使用stackplot()绘制堆积面积图</h3>
+        <div id="areaChart1" class="chart-container"></div>
+        
+        <h3>2.4.2 实例4：物流公司物流费用统计</h3>
+        <div id="areaChart2" class="chart-container"></div>
+    </div>
+
+    <!-- 2.5 直方图 -->
+    <div id="section2.5">
+        <h2>2.5 直方图</h2>
+        
+        <h3>2.5.1 使用hist()绘制直方图</h3>
+        <div id="histogram1" class="chart-container"></div>
+        
+        <h3>2.5.2 实例5：人脸识别的灰度直方图</h3>
+        <div id="histogram2" class="chart-container"></div>
+    </div>
+
+    <!-- 2.6 饼图 -->
+    <div id="section2.6">
+        <h2>2.6 饼图或圆环图</h2>
+        
+        <h3>2.6.1 使用pie()绘制饼图</h3>
+        <div id="pieChart1" class="chart-container"></div>
+        <div id="pieChart2" class="chart-container"></div>
+        
+        <h3>2.6.2 实例6：支付宝月账单报告</h3>
+        <div id="pieChart3" class="chart-container"></div>
+    </div>
+
+    <!-- 2.7 散点图 -->
+    <div id="section2.7">
+        <h2>2.7 散点图或气泡图</h2>
+        
+        <h3>2.7.1 使用scatter()绘制散点图</h3>
+        <div id="scatter1" class="chart-container"></div>
+        <div id="scatter2" class="chart-container"></div>
+        
+        <h3>2.7.2 实例7：汽车速度与制动距离的关系</h3>
+        <div id="scatter3" class="chart-container"></div>
+    </div>
+
+    <!-- 2.8 箱形图 -->
+    <div id="section2.8">
+        <h2>2.8 箱形图</h2>
+        
+        <h3>2.8.1 使用boxplot()绘制箱形图</h3>
+        <div id="boxplot1" class="chart-container"></div>
+        
+        <h3>2.8.2 实例8：2017年和2018年全国发电量统计</h3>
+        <div id="boxplot2" class="chart-container"></div>
+    </div>
+
+    <!-- 2.9 雷达图 -->
+    <div id="section2.9">
+        <h2>2.9 雷达图</h2>
+        
+        <h3>2.9.2 实例9：霍兰德职业兴趣测试</h3>
+        <div id="radar1" class="chart-container"></div>
+    </div>
+
+    <!-- 2.10 误差棒图 -->
+    <div id="section2.10">
+        <h2>2.10 误差棒图</h2>
+        
+        <h3>2.10.1 使用errorbar()绘制误差棒图</h3>
+        <div id="errorbar1" class="chart-container"></div>
+        
+        <h3>2.10.2 实例10：4个树种不同季节的细根生物量</h3>
+        <div id="errorbar2" class="chart-container"></div>
+    </div>
+
+    <script>
+        // 2.1.1 折线图
+        const arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]];
+        const traces1 = arr.slice(1).map((row, i) => ({
+            x: arr[0],
+            y: row,
+            type: 'scatter',
+            mode: 'lines+markers',
+            name: `Line ${i+1}`
+        }));
+        Plotly.newPlot('lineChart1', traces1, {title: '多线折线图示例'});
+
+        // 2.1.2 气温折线图
+        const xTemp = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+        const yMax = [32, 33, 34, 34, 33, 31, 30, 29, 30, 29, 26, 23, 21, 25, 31];
+        const yMin = [19, 19, 20, 22, 22, 21, 22, 16, 18, 18, 17, 14, 15, 16, 16];
+        
+        Plotly.newPlot('lineChart2', [
+            {x: xTemp, y: yMax, name: '最高气温', line: {color: 'red'}},
+            {x: xTemp, y: yMin, name: '最低气温', line: {color: 'blue'}}
+        ], {title: '未来15天最高气温和最低气温'});
+
+        // 2.2.1 柱形图
+        const xBar = ['a', 'b', 'c', 'd', 'e'];
+        const yBar1 = [10, 8, 7, 11, 13];
+        const yBar2 = [9, 6, 5, 10, 12];
+        
+        Plotly.newPlot('barChart1', [{
+            x: xBar, y: yBar1, type: 'bar', name: '第一组'
+        }], {title: '简单柱形图'});
+
+        Plotly.newPlot('barChart2', [
+            {x: xBar, y: yBar1, type: 'bar', name: '第一组'},
+            {x: xBar, y: yBar2, type: 'bar', name: '第二组'}
+        ], {title: '分组柱形图', barmode: 'group'});
+
+        Plotly.newPlot('barChart3', [
+            {x: xBar, y: yBar1, type: 'bar', name: '第一组'},
+            {x: xBar, y: yBar2, type: 'bar', name: '第二组'}
+        ], {title: '堆积柱形图', barmode: 'stack'});
+
+        // 2.2.2 阿里巴巴GMV
+        const years = ["FY2013", "FY2014", "FY2015", "FY2016", "FY2017", "FY2018", "FY2019"];
+        const gmv = [10770, 16780, 24440, 30920, 37670, 48200, 57270];
+        
+        Plotly.newPlot('barChart4', [{
+            x: years, y: gmv, type: 'bar', 
+            marker: {color: 'rgb(255, 102, 0)'}
+        }], {title: '2013-2019财年阿里巴巴淘宝和天猫平台的GMV (亿元)'});
+
+        // 2.3.1 条形图
+        const yHBar = ['a', 'b', 'c', 'd', 'e'];
+        const xHBar1 = [10, 8, 7, 11, 13];
+        const xHBar2 = [9, 6, 5, 10, 12];
+        
+        Plotly.newPlot('horizontalBar1', [{
+            y: yHBar, x: xHBar1, type: 'bar', orientation: 'h', name: '第一组'
+        }], {title: '简单条形图'});
+
+        Plotly.newPlot('horizontalBar2', [
+            {y: yHBar, x: xHBar1, type: 'bar', orientation: 'h', name: '第一组'},
+            {y: yHBar, x: xHBar2, type: 'bar', orientation: 'h', name: '第二组'}
+        ], {title: '分组条形图', barmode: 'group'});
+
+        Plotly.newPlot('horizontalBar3', [
+            {y: yHBar, x: xHBar1, type: 'bar', orientation: 'h', name: '第一组'},
+            {y: yHBar, x: xHBar2, type: 'bar', orientation: 'h', name: '第二组'}
+        ], {title: '堆积条形图', barmode: 'stack'});
+
+        // 2.3.2 网购替代率
+        const labels = ["家政、家教、保姆等生活服务", "飞机票、火车票", "家具", "手机、手机配件", 
+                       "计算机及其配套产品", "汽车用品", "通信充值、游戏充值", "个人护理用品", 
+                       "书报杂志及音像制品", "餐饮、旅游、住宿", "家用电器", 
+                       "食品、饮料、烟酒、保健品", "家庭日杂用品", "保险、演出票务", 
+                       "服装、鞋帽、家用纺织品", "数码产品", "其他商品和服务", "工艺品、收藏品"];
+        const rates = [0.959, 0.951, 0.935, 0.924, 0.893, 0.892, 0.865, 0.863, 0.860, 0.856, 
+                       0.854, 0.835, 0.826, 0.816, 0.798, 0.765, 0.763, 0.67];
+        
+        Plotly.newPlot('horizontalBar4', [{
+            y: labels, x: rates, type: 'bar', orientation: 'h',
+            marker: {color: 'rgba(55, 128, 191, 0.7)'}
+        }], {
+            title: '各商品种类的网购替代率',
+            margin: {l: 200}
+        });
+
+        // 2.4.1 堆积面积图
+        const xArea = [0, 1, 2, 3, 4, 5];
+        const yArea1 = [1, 4, 3, 5, 6, 7];
+        const yArea2 = [1, 3, 4, 2, 7, 6];
+        const yArea3 = [3, 4, 3, 6, 5, 5];
+        
+        Plotly.newPlot('areaChart1', [
+            {x: xArea, y: yArea1, stackgroup: 'one', name: '系列1'},
+            {x: xArea, y: yArea2, stackgroup: 'one', name: '系列2'},
+            {x: xArea, y: yArea3, stackgroup: 'one', name: '系列3'}
+        ], {title: '堆积面积图示例'});
+
+        // 2.4.2 物流费用
+        const months = ['1月', '2月', '3月', '4月', '5月', '6月', 
+                       '7月', '8月', '9月', '10月', '11月', '12月'];
+        const yLogA = [198, 215, 245, 222, 200, 236, 201, 253, 236, 200, 266, 290];
+        const yLogB = [203, 236, 200, 236, 269, 216, 298, 333, 301, 349, 360, 368];
+        const yLogC = [185, 205, 226, 199, 238, 200, 250, 209, 246, 219, 253, 288];
+        
+        Plotly.newPlot('areaChart2', [
+            {x: months, y: yLogA, stackgroup: 'one', name: '物流公司A'},
+            {x: months, y: yLogB, stackgroup: 'one', name: '物流公司B'},
+            {x: months, y: yLogC, stackgroup: 'one', name: '物流公司C'}
+        ], {title: '物流公司物流费用统计 (万元)'});
+
+        // 2.5.1 直方图
+        const scores = Array.from({length: 50}, () => Math.floor(Math.random() * 100));
+        
+        Plotly.newPlot('histogram1', [{
+            x: scores, type: 'histogram', 
+            marker: {color: 'rgba(100, 200, 102, 0.7)'}
+        }], {title: '成绩分布直方图'});
+
+        // 2.5.2 灰度直方图
+        const randomX = Array.from({length: 10000}, () => {
+            const u = Math.random(), v = Math.random();
+            return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+        });
+        
+        Plotly.newPlot('histogram2', [{
+            x: randomX, type: 'histogram', nbinsx: 25,
+            marker: {color: 'rgba(200, 102, 102, 0.7)'}
+        }], {title: '人脸识别灰度直方图'});
+
+        // 2.6.1 饼图
+        const pieData = [20, 50, 10, 15, 30, 55];
+        const pieLabels = ['A', 'B', 'C', 'D', 'E', 'F'];
+        
+        Plotly.newPlot('pieChart1', [{
+            values: pieData, labels: pieLabels, type: 'pie',
+            textinfo: 'percent+label',
+            hoverinfo: 'label+percent+value',
+            textposition: 'inside'
+        }], {title: '简单饼图'});
+
+        Plotly.newPlot('pieChart2', [{
+            values: pieData, labels: pieLabels, type: 'pie',
+            hole: 0.4,
+            textinfo: 'percent+label',
+            hoverinfo: 'label+percent+value'
+        }], {title: '圆环图'});
+
+        // 2.6.2 支付宝账单
+        const billKinds = ['购物', '人情往来', '餐饮美食', '通信物流', '生活日用', '交通出行', '休闲娱乐', '其他'];
+        const billScale = [800/3000, 100/3000, 1000/3000, 200/3000, 300/3000, 200/3000, 200/3000, 200/3000];
+        const pull = [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1];
+        
+        Plotly.newPlot('pieChart3', [{
+            values: billScale, labels: billKinds, type: 'pie',
+            pull: pull,
+            textinfo: 'percent+label',
+            hoverinfo: 'label+percent+value',
+            rotation: 90
+        }], {title: '支付宝月账单报告'});
+
+        // 2.7.1 散点图
+        const scatterX = Array.from({length: 50}, () => Math.random());
+        const scatterY = Array.from({length: 50}, () => Math.random());
+        const scatterArea = Array.from({length: 50}, () => (30 * Math.random())**2);
+        
+        Plotly.newPlot('scatter1', [{
+            x: scatterX, y: scatterY, mode: 'markers',
+            marker: {size: 8, color: 'rgba(156, 165, 196, 0.8)'}
+        }], {title: '简单散点图'});
+
+        Plotly.newPlot('scatter2', [{
+            x: scatterX, y: scatterY, mode: 'markers',
+            marker: {size: scatterArea, sizemode: 'area', sizeref: 2*Math.max(...scatterArea)/(40**2)}
+        }], {title: '气泡图'});
+
+        // 2.7.2 汽车速度与制动距离
+        const speed = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+        const distance = [0.5, 2.0, 4.4, 7.9, 12.3, 17.7, 24.1, 31.5, 39.9, 49.2, 59.5, 70.8, 83.1, 96.4, 110.7, 126.0, 142.2, 159.4, 177.6, 196.8];
+        
+        Plotly.newPlot('scatter3', [{
+            x: speed, y: distance, mode: 'markers',
+            marker: {size: 12, color: 'rgba(219, 64, 82, 0.8)'}
+        }], {
+            title: '汽车速度与制动距离的关系',
+            xaxis: {title: '速度 (km/h)'},
+            yaxis: {title: '制动距离 (m)'}
+        });
+
+        // 2.8.1 箱形图
+        const boxData = Array.from({length: 100}, () => {
+            const u = Math.random(), v = Math.random();
+            return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+        });
+        
+        Plotly.newPlot('boxplot1', [{
+            y: boxData, type: 'box', 
+            boxpoints: false,
+            marker: {color: 'rgb(7, 40, 89)'},
+            line: {color: 'rgb(7, 40, 89)'}
+        }], {title: '箱形图示例'});
+
+        // 2.8.2 发电量统计
+        const data2018 = [5200, 5254.5, 5283.4, 5107.8, 5443.3, 5550.6, 6400.2, 6404.9, 5483.1, 5330.2, 5543, 6199.9];
+        const data2017 = [4605.2, 4710.3, 5168.9, 4767.2, 4947, 5203, 6047.4, 5945.5, 5219.6, 5038.1, 5196.3, 5698.6];
+        
+        Plotly.newPlot('boxplot2', [
+            {y: data2018, name: '2018年', type: 'box', boxpoints: 'all', jitter: 0.3},
+            {y: data2017, name: '2017年', type: 'box', boxpoints: 'all', jitter: 0.3}
+        ], {
+            title: '2017年和2018年全国发电量统计 (亿千瓦时)',
+            boxmode: 'group'
+        });
+
+        // 2.9.2 雷达图
+        const radarData = [
+            [0.40, 0.32, 0.35, 0.30, 0.30, 0.88],
+            [0.85, 0.35, 0.30, 0.40, 0.40, 0.30],
+            [0.43, 0.89, 0.30, 0.28, 0.22, 0.30],
+            [0.30, 0.25, 0.48, 0.85, 0.45, 0.40],
+            [0.20, 0.38, 0.87, 0.45, 0.32, 0.28],
+            [0.34, 0.31, 0.38, 0.40, 0.92, 0.28]
+        ];
+        const radarLabels = ['研究型(I)', '艺术型(A)', '社会型(S)', '企业型(E)', '传统型(C)', '现实型(R)'];
+        
+        const radarTraces = radarData.map((data, i) => ({
+            r: [...data, data[0]],
+            theta: [...radarLabels, radarLabels[0]],
+            fill: 'toself',
+            name: `测试者 ${i+1}`
+        }));
+        
+        Plotly.newPlot('radar1', radarTraces, {
+            title: '霍兰德职业兴趣测试',
+            polar: {radialaxis: {visible: true, range: [0, 1]}}
+        });
+
+        // 2.10.1 误差棒图
+        const xError = [0, 1, 2, 3, 4];
+        const yError = [25, 32, 34, 20, 25];
+        const yOffset = [3, 5, 2, 3, 3];
+        
+        Plotly.newPlot('errorbar1', [{
+            x: xError, y: yError, 
+            error_y: {type: 'data', array: yOffset, visible: true},
+            type: 'scatter', mode: 'markers'
+        }], {title: '误差棒图示例'});
+
+        // 2.10.2 细根生物量
+        const seasons = ['春季', '夏季', '秋季'];
+        const yBio1 = [2.04, 1.57, 1.63];
+        const yBio2 = [1.69, 1.61, 1.64];
+        const yBio3 = [4.65, 4.99, 4.94];
+        const yBio4 = [3.39, 2.33, 4.10];
+        const error1 = [0.16, 0.08, 0.10];
+        const error2 = [0.27, 0.14, 0.14];
+        const error3 = [0.34, 0.32, 0.29];
+        const error4 = [0.23, 0.23, 0.39];
+        
+        Plotly.newPlot('errorbar2', [
+            {
+                x: seasons, y: yBio1, name: '树种A', type: 'bar',
+                error_y: {type: 'data', array: error1, visible: true}
+            },
+            {
+                x: seasons, y: yBio2, name: '树种B', type: 'bar',
+                error_y: {type: 'data', array: error2, visible: true}
+            },
+            {
+                x: seasons, y: yBio3, name: '树种C', type: 'bar',
+                error_y: {type: 'data', array: error3, visible: true}
+            },
+            {
+                x: seasons, y: yBio4, name: '树种D', type: 'bar',
+                error_y: {type: 'data', array: error4, visible: true}
+            }
+        ], {
+            title: '4个树种不同季节的细根生物量 (g/m²)',
+            barmode: 'group'
+        });
+    </script>
+</body>
+</html>
